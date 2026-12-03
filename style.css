@@ -75,3 +75,31 @@ footer{background:var(--ink);color:#EFE8F1;padding:2rem 0;font-size:1rem}
 footer a{color:#fff}
 footer p{margin:.2rem 0}
 @media(max-width:600px){body{font-size:1.1rem}section{padding:2.4rem 0}nav a{padding:.35rem .7rem}}
+
+/* ===== Hero photo collage (big portrait + two photos with text on them) ===== */
+.hero{padding:3rem 0 2rem}
+.hero .wrap{display:block}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem)}
+.collage{display:grid;gap:1rem;margin-top:2.2rem;grid-template-columns:1fr}
+@media(min-width:760px){.collage{grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr;height:clamp(520px,62vw,700px)}.collage .big{grid-row:1/3}}
+.collage figure{position:relative;margin:0;border-radius:20px;overflow:hidden;box-shadow:0 12px 32px rgba(60,40,70,.18);min-height:320px}
+.collage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none}
+.collage .big img{object-position:center 20%}
+.collage figure:nth-child(2) img{object-position:center 40%}
+.collage figure:nth-child(3) img{object-position:center 60%}
+.collage figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.5rem 1rem 1rem;background:linear-gradient(transparent,rgba(30,20,36,.85))}
+.tag{display:inline-block;color:#fff;font-weight:700;letter-spacing:.06em;font-size:1rem;line-height:1.3}
+.collage .big .tag{font-size:1.2rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;padding:0;margin:1.5rem 0 0}
+.chips li{background:var(--accent-soft);color:var(--accent-dark);font-weight:600;border-radius:999px;padding:.35rem 1rem;font-size:1rem}
+/* Header: Book a call button + mobile menu */
+.navbtn{padding:.45rem 1.2rem;font-size:1rem;color:#fff!important;background:var(--accent-dark)!important}
+.navbtn:hover{background:#563E5A!important}
+.menu-btn{display:none;font:inherit;font-weight:600;padding:.45rem 1.1rem;border:2px solid var(--accent-dark);border-radius:999px;background:#fff;color:var(--accent-dark);cursor:pointer}
+@media(max-width:700px){
+ .menu-btn{display:block}
+ header.site .wrap{flex-wrap:wrap}
+ nav{display:none;width:100%}nav.open{display:block}
+ nav ul{flex-direction:column}
+}
+.collage .big img{transform:scale(1.15);transform-origin:center 45%}
